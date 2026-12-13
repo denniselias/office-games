@@ -411,8 +411,8 @@
   #s-others button.them[aria-pressed="true"]::before { display:none; }
   #s-versus { font-size:13.5px; font-weight:600; margin-top:9px; width:fit-content; background:var(--paper); border:2px solid var(--ink); border-radius:99px; padding:1px 12px; }
   #s-versus:empty { display:none; }
-  .serve-up { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:auto; }
-  .serve-up button.paddle { width:104px; height:154px; margin:0 8px 6px 34px; }
+  .serve-up { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; }
+  .serve-up button.paddle { width:104px; height:154px; margin:0 4px 6px 4px; }
   .serve-up button.paddle .label { font-size:23px; -webkit-text-stroke-width:6px; text-shadow:0 3px 0 var(--ink); }
   .serve-up button.paddle img { filter:drop-shadow(0 5px 0 rgba(27,32,73,.4)); }
 
@@ -420,7 +420,7 @@
   .serve-up .side { display:flex; flex-direction:column; align-items:flex-start; }
   #s-hard { background:var(--paper); border:2px solid var(--ink); border-radius:99px; padding:1px 12px; font-weight:700; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; }
   #s-rivals { display:flex; margin:7px 0 12px; background:var(--white); border:2.5px solid var(--ink); border-radius:99px; box-shadow:0 3px 0 var(--ink); overflow:hidden; }
-  #s-rivals button { border:0; border-radius:0; box-shadow:none; background:transparent; padding:4px 10px; font-size:13px; font-weight:600; letter-spacing:0; text-transform:none; transform:none; }
+  #s-rivals button { border:0; border-radius:0; box-shadow:none; background:transparent; padding:4px 6px; font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; transform:none; }
   #s-rivals button + button { border-left:2px solid var(--ink); }
   #s-rivals button:hover { background:var(--butter); }
   #s-rivals button[aria-pressed="true"] { background:var(--you); font-weight:700; }
@@ -645,8 +645,8 @@
   }
   @media (orientation:landscape) and (max-height:520px) { #splash button { min-width:188px; min-height:50px; font-size:19px; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-DMn3vfch.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C10EqYaX.css">
+  <script type="module" crossorigin src="./assets/index-DW5T3laL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CRby75Gg.css">
 <style>#office-games{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;top:max(12px,env(safe-area-inset-top));z-index:2;background:var(--white);border:3px solid var(--ink);border-radius:8px 99px 99px 8px;box-shadow:0 4px 0 var(--ink);padding:8px 18px;font-weight:600;color:var(--ink);text-decoration:none}
 #office-games:focus-visible{outline:4px solid var(--you);outline-offset:3px}
 @media(max-width:620px){#office-games{left:auto;right:10px;translate:none;font-size:13px;padding:6px 12px}}
@@ -802,7 +802,7 @@ html:not(.tester) #tester-btn{display:none}</style>
       <div class="serve-up">
         <div class="side">
           <h3 id="s-hard">How tough?</h3>
-          <div id="s-rivals" role="group" aria-labelledby="s-hard"><button type="button" data-level="friendly">Friendly</button><button type="button" data-level="tough">Tough</button><button type="button" data-level="ruthless">Ruthless</button></div>
+          <div id="s-rivals" role="group" aria-labelledby="s-hard"><button type="button" data-level="beginner">Beginner</button><button type="button" data-level="friendly">Friendly</button><button type="button" data-level="tough">Tough</button><button type="button" data-level="ruthless">Ruthless</button></div>
           <button type="button" class="tag" data-do="home">Back</button>
         </div>
         <button type="button" class="thing paddle primary" data-do="start"><img src="./assets/paddle-D9O1_ZnC.webp" alt=""><span class="label">Start match</span></button>
