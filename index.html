@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2049"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Office Games">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-180.png">
+<title>Office Games</title>
+<style>
+@font-face{font-family:Fredoka;src:url(./art/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--ink:#1b2049;--paper:#fff6e3;--gold:#ffd23f;--you:#6cccff;--rival:#ff6d4a;font:500 16px Fredoka,system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,4vh,34px);
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:#24295a;-webkit-user-select:none;user-select:none}
+/* the lunch-break painting: players at both edges, its middle left quiet for the title and flyers */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(./art/menu-evening.webp?2) center 20%/cover no-repeat}
+header{text-align:center}
+.tape{display:inline-block;background:#f4dfa8;border:2.5px solid var(--ink);border-radius:3px;box-shadow:0 3px 0 var(--ink);padding:3px 16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;transform:rotate(-2.5deg)}
+h1{margin-top:12px;font-size:clamp(40px,min(10vw,11vh),86px);line-height:.95;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:-.02em;paint-order:stroke fill;-webkit-text-stroke:.2em var(--ink);text-shadow:0 .13em var(--ink);transform:rotate(-4deg) skew(-5deg)}
+h1 span{color:#fff}
+/* two flyers pinned to the noticeboard */
+main{display:flex;gap:clamp(16px,2.6vw,48px);justify-content:center;width:100%;margin-top:clamp(14px,3.5vh,34px)}
+.game{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(300px,21vw,46vh);padding:26px 16px 18px;background:var(--paper);border:3.5px solid var(--ink);border-radius:8px 8px 26px 8px;box-shadow:0 9px 0 rgba(6,8,30,.7);text-decoration:none;color:var(--ink);text-align:center;transition:transform .18s cubic-bezier(.2,1.8,.4,1);touch-action:manipulation}
+.game::before{content:"";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border:3px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 22%,var(--c) 30%)}
+.game:nth-child(1){--c:var(--rival);transform:rotate(-2deg)}
+.game:nth-child(2){--c:var(--you);transform:rotate(1.8deg)}
+.art{position:relative;width:100%;aspect-ratio:1.15;border:3px solid var(--ink);border-radius:12px;background:var(--c);display:grid;place-items:center;overflow:hidden}
+.art img{position:absolute;left:50%;top:6%;height:88%;width:auto;translate:-50% 0;transform:rotate(-20deg);filter:drop-shadow(0 6px 0 rgba(27,32,73,.35))}
+.art img.racket{top:-12%;height:124%;transform:rotate(-42deg)}
+.art img.shuttle{left:80%;top:10%;height:34%;transform:rotate(36deg)}
+.game b{font-size:clamp(19px,min(3.4vw,4vh),30px);font-weight:700;text-transform:uppercase;line-height:1.05}
+.game small{font-size:clamp(12px,1.9vh,15px);color:#555a82;line-height:1.3;min-height:2.6em}
+.game i{font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--gold);border:3px solid var(--ink);border-radius:99px;box-shadow:0 4px 0 var(--ink);padding:6px 30px}
+@media (hover:hover) and (pointer:fine){.game:hover{transform:rotate(0) translateY(-8px)}}
+.game:focus-visible{outline:5px solid var(--you);outline-offset:5px;transform:translateY(-8px)}
+.game:active{transform:scale(.97)}
+.game em{position:absolute;top:-11px;right:-9px;rotate:9deg;font-style:normal;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--rival);border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink);padding:2px 10px}
+footer{display:flex;align-items:center;gap:8px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:4px 12px 4px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.1;text-transform:uppercase}
+footer img{width:30px;height:30px}
+/* too narrow to hold both pairs beside the flyers: the painting stands along the foot of the page */
+@media (max-aspect-ratio:5/4){
+  body{justify-content:flex-start;padding-bottom:40vw}
+  body::before{top:auto;height:56.6vw;background-size:100% 100%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+  header,footer{position:relative}
+  header{margin-top:auto}
+  footer{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0}
+  .game{width:min(300px,42vw,52vh)}
+}
+/* a phone held upright: one flyer above the other */
+@media (orientation:portrait){
+  main{flex-direction:column;align-items:center}
+  body{padding-bottom:min(50vw,calc(100dvh - 600px))}
+  /* the city behind the title, cut above anyone's head */
+  body::after{content:"";position:fixed;left:0;right:0;top:0;z-index:-1;height:36vw;background:url(./art/menu-evening.webp?2) 35% top/200% auto no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .game{width:min(330px,92vw);display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto;column-gap:12px;text-align:left;justify-items:start;padding:22px 14px 16px}
+  .art{grid-row:1 / 4;align-self:center;aspect-ratio:.82}
+  .art img.racket{top:-3%;height:106%;transform:rotate(-32deg)}
+  .game b{font-size:22px}
+  .game small{font-size:13px;min-height:0}
+  .game i{padding:4px 22px;font-size:14px}
+}
+/* narrower still: the crop without the empty middle, so the players stay big */
+@media (max-aspect-ratio:5/8){
+  body{gap:12px;padding-bottom:min(62vw,calc(100dvh - 500px))}
+  body::before{height:85.9vw;background-image:url(./art/menu-evening-tall.webp?2)}
+  h1{margin-top:8px}
+  main{margin-top:8px;gap:18px}
+  .game{width:min(318px,88vw);grid-template-columns:32% 1fr;padding:16px 12px 12px;row-gap:5px}
+  .game b{font-size:20px}
+  .game small{font-size:12.5px}
+}
+/* the browser's bars leave little height: the flyers give up their small print so that faces show */
+@media (max-aspect-ratio:5/8) and (max-height:730px){
+  body{gap:8px;padding-top:8px;padding-bottom:min(62vw,calc(100dvh - 390px))}
+  header .tape,.game small{display:none}
+  h1{margin-top:0}
+  .game{padding:14px 12px 10px;grid-template-rows:auto auto;align-content:center}
+  .art{grid-row:1 / 3;aspect-ratio:1.15}
+}
+/* a phone on its side is short of height */
+@media (max-height:480px) and (orientation:landscape){
+  body{gap:8px;padding-top:8px;padding-bottom:8px}
+  main{margin-top:26px}
+  header .tape,footer,.game small{display:none}
+  h1{margin-top:0;font-size:34px}
+  .game{width:min(176px,22vw);padding:16px 12px 12px;gap:6px}
+  .art{aspect-ratio:1.5}
+}
+@media (prefers-reduced-motion:reduce){.game{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="tape">Lunch break, 4th floor</div><h1><span>Office</span> Games</h1></header>
+<main>
+  <a class="game" id="table-tennis" href="./table-tennis/">
+    <span class="art" aria-hidden="true"><img src="./art/paddle.webp" alt=""></span>
+    <b>Table Tennis</b><small>Spin, smash and keep your balance in the wellness room.</small><i>Play</i>
+  </a>
+  <a class="game" id="badminton" href="./badminton/">
+    <span class="art" aria-hidden="true"><img class="racket" src="./art/racket.webp" alt=""><img class="shuttle" src="./art/shuttle.webp" alt=""></span>
+    <b>Badminton</b><small>Lob, drop and jump smash across the office gym.</small><i>Play</i><em>Beta</em>
+  </a>
+</main>
+<footer><img src="./art/studio-mark.png" width="219" height="220" alt="">Ultimate<br>Pudding</footer>
+<script>
+// Keys and controllers walk between the two; the one you played last is lit.
+const games=[...document.querySelectorAll('.game')]
+const KEY='office-games.last'
+const store={get(){try{return localStorage.getItem(KEY)}catch{return null}},set(v){try{localStorage.setItem(KEY,v)}catch{}}}
+let at=Math.max(0,games.findIndex(g=>g.id===store.get()))
+const pick=i=>{at=(i+games.length)%games.length;games[at].focus({focusVisible:true})}
+for(const g of games)g.addEventListener('click',()=>store.set(g.id))
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown'].includes(e.code)){pick(at+1);e.preventDefault()}
+  else if(['ArrowLeft','ArrowUp'].includes(e.code)){pick(at-1);e.preventDefault()}
+})
+if(matchMedia('(pointer:fine)').matches)games[at].focus({preventScroll:true})
+const was=[]
+function pad(){
+  const g=navigator.getGamepads?.().find(Boolean)
+  if(g){
+    const x=g.axes[0]||0,y=g.axes[1]||0,down=i=>!!g.buttons[i]?.pressed
+    const now=[down(0),down(14)||down(12)||x<-.55||y<-.55,down(15)||down(13)||x>.55||y>.55]
+    if(now[1]&&!was[1])pick(at-1)
+    if(now[2]&&!was[2])pick(at+1)
+    if(now[0]&&!was[0]){const g=games.includes(document.activeElement)?document.activeElement:games[at];g.click()}
+    now.forEach((v,i)=>{was[i]=v})
+  }
+  requestAnimationFrame(pad)
+}
+pad()
+</script>
+</body>
+</html>
